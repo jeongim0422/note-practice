@@ -1,0 +1,24 @@
+server:
+  port: 9090
+  servlet:
+    context-path: /prod
+
+#spring:
+#  datasource:
+#    url: jdbc:postgresql://prod.db.server:5432/myapp_prod
+#    username: prod_user
+#    password: prod_secure_pass
+#  jpa:
+#    hibernate:
+#      ddl-auto: none
+#    open-in-view: false
+
+logging:
+  level:
+    root: WARN
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,info"
