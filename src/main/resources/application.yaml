@@ -3,3 +3,8 @@ spring:
     name: note
   profiles:
     active: dev
+
+note:
+  repository:
+    type: jcf
+    file-directory: .data/notes

@@ -1,37 +1,31 @@
 package com.codeit.note.service.basic;
 
-import com.codeit.note.NoteManualCheck;
 import com.codeit.note.domain.Note;
 import com.codeit.note.repository.NoteRepository;
 import com.codeit.note.service.NoteService;
+import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.Clock;
+import java.time.Instant;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.UUID;
 
 @Service
+@RequiredArgsConstructor
 public class BasicNoteService implements NoteService {
 
-    NoteRepository noteRepository;
+    private final NoteRepository noteRepository;
     private static final Logger LOGGER = LoggerFactory.getLogger(BasicNoteService.class);
-    Clock clock;
-
-    @Autowired
-    public BasicNoteService(NoteRepository noteRepository, Clock clock) {
-        this.noteRepository = noteRepository;
-        this.clock = clock;
-    }
+    private final Clock clock;
 
     @Override
     public Note create(String title, String content) {
         LOGGER.debug("노트 저장을 시작합니다. 제목: {}", title);
-        Note note = new Note(title, content, clock.millis());
-        noteRepository.save(note);
+        Note note = noteRepository.save(new Note(title, content, Instant.now(clock)));
         LOGGER.info("노트를 저장했습니다. {}", note);
         return note;
     }

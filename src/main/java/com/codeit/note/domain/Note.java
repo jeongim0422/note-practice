@@ -1,36 +1,27 @@
 package com.codeit.note.domain;
 
+import lombok.Getter;
+
+import java.io.Serializable;
+import java.time.Instant;
 import java.util.UUID;
 
-public class Note {
+@Getter
+public class Note implements Serializable {
+
+    private static final long serialVersionUID = 1l;
 
     private final UUID id;
-    private final long createdAt;
+    private final Instant createdAt;
     private String title;
     private String content;
 
-    public Note(String title, String content, long createdAt) {
+    public Note(String title, String content, Instant createdAt) {
         this.id = UUID.randomUUID();
         this.createdAt = createdAt;
         this.title = title;
         this.content = content;
 
-    }
-
-    public UUID getId() {
-        return id;
-    }
-
-    public long getCreatedAt() {
-        return createdAt;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public String getContent() {
-        return content;
     }
 
     @Override
